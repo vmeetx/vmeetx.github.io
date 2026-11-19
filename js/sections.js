@@ -44,7 +44,38 @@ export function buildSections() {
             el('div', {className: 'variation__text'}, p.lines.map(line)),
             el('div', {className: 'variation__text variation__text--big'}, [line(p.big || p.title.toUpperCase())]),
         );
-        if (p.link) section.append(el('a', {className: 'project__link', href: p.link, target: '_blank', rel: 'noopener', textContent: 'View project →'}));
+        // status label: shipped / in progress / planned
+        if (p.status) {
+            const badge = el('span', {className: `project__status project__status--${slug(p.status)}`, textContent: p.status});
+            head.querySelector('.variation__title').append(' ', badge);
+        }
+
+        // plain, non-animated details (claims with numbers live here so they stay readable)
+        if (p.details?.length) {
+            section.append(el('ul', {className: 'project__details'}, p.details.map(d => el('li', {textContent: d}))));
+        }
+
+        // external references (other people's work), verified URLs only
+        if (p.refs?.length) {
+            section.append(el('div', {className: 'project__refs'}, [
+                el('span', {textContent: 'References'}),
+                ...p.refs.map(([label, url]) => el('a', {href: url, target: '_blank', rel: 'noopener', textContent: label})),
+            ]));
+        }
+
+        // hero image / graph slot: rendered only when a real image path is set
+        if (p.image) {
+            section.append(el('figure', {className: 'project__figure'}, [el('img', {src: p.image, alt: p.imageAlt || '', loading: 'lazy'})]));
+        }
+
+        // link slots: empty strings are skipped, so a dead link is never rendered
+        const linkLabels = {paper: 'Paper', repo: 'Repo', x: 'X post', blog: 'Blog'};
+        const links = Object.entries(p.links || {}).filter(([, url]) => url);
+        if (p.link) links.push(['repo', p.link]);
+        if (links.length) {
+            section.append(el('nav', {className: 'project__links'}, links.map(([k, url]) =>
+                el('a', {href: url, target: '_blank', rel: 'noopener', textContent: `${linkLabels[k] || k} →`}))));
+        }
         mount.before(section);
     });
     mount.remove();

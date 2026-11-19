@@ -18,6 +18,46 @@
 	font-size: 1rem;
 	color: var(--color-accent);
 }
+.project__status {
+	display: inline-block;
+	vertical-align: middle;
+	margin-left: 0.6em;
+	padding: 0.1em 0.55em;
+	border: 1px solid currentColor;
+	border-radius: 999px;
+	font-size: 0.7em;
+	opacity: 0.8;
+}
+.project__status--shipped { color: #7bd88f; }
+.project__status--in-progress { color: var(--color-accent); }
+.project__status--planned { color: #9a9a9a; }
+.project__details {
+	grid-column: 1 / -1;
+	max-width: 46rem;
+	margin: 2.5rem 0 0;
+	padding-left: 1.1rem;
+	font-size: 0.95rem;
+	line-height: 1.55;
+	opacity: 0.85;
+}
+.project__details li + li { margin-top: 0.6rem; }
+.project__refs,
+.project__links {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.4rem;
+	margin-top: 1.5rem;
+	font-size: 0.9rem;
+}
+.project__refs span { opacity: 0.5; }
+.project__refs a,
+.project__links a { color: var(--color-accent); }
+.project__figure {
+	grid-column: 1 / -1;
+	margin: 2rem 0 0;
+}
+.project__figure img { max-width: 100%; height: auto; }
 .end__credit {
 	opacity: 0.5;
 	font-size: 0.75rem;
