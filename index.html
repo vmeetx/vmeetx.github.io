@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" class="no-js">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Veer Meet</title>
+		<meta name="description" content="Veer Meet — builder. Projects, experiments and contact." />
+		<link rel="preload" href="fonts/PlusJakartaSans-Latin.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="fonts/HostGrotesk-Latin.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="stylesheet" href="css/base.css" />
+		<link rel="stylesheet" href="css/variations/cursor-scramble.css" />
+		<link rel="stylesheet" href="css/variations/proofread.css" />
+		<link rel="stylesheet" href="css/variations/telegram.css" />
+		<link rel="stylesheet" href="css/variations/loupe.css" />
+		<link rel="stylesheet" href="css/variations/overtype.css" />
+		<link rel="stylesheet" href="css/variations/autocomplete.css" />
+		<link rel="stylesheet" href="css/variations/multi-cursor.css" />
+		<link rel="stylesheet" href="css/variations/swipe.css" />
+		<link rel="stylesheet" href="css/variations/t9.css" />
+		<link rel="stylesheet" href="css/variations/find-all.css" />
+		<link rel="stylesheet" href="css/variations/collaborators.css" />
+		<link rel="stylesheet" href="css/variations/live-captions.css" />
+		<link rel="stylesheet" href="css/variations/voice-note.css" />
+		<link rel="stylesheet" href="css/variations/speed-reader.css" />
+		<link rel="stylesheet" href="css/variations/screen-reader.css" />
+		<link rel="stylesheet" href="css/variations/filament.css" />
+		<link rel="stylesheet" href="css/variations/photocopy.css" />
+		<link rel="stylesheet" href="css/variations/photon.css" />
+		<link rel="stylesheet" href="css/variations/caustics.css" />
+		<link rel="stylesheet" href="css/site.css" />
+		<script>
+			document.documentElement.className = 'js';
+		</script>
+	</head>
+	<body>
+		<div id="smooth-wrapper">
+			<div id="smooth-content">
+				<main>
+					<header class="frame" id="top">
+						<h1 class="frame__title">Veer Meet</h1>
+						<nav class="frame__links" aria-label="Contact">
+							<button class="copy" type="button" data-copy="deathstreeks_">Discord · deathstreeks_</button>
+						</nav>
+						<nav class="frame__demos" aria-label="Sections">
+							<span class="frame__demos-label">Index</span>
+							<!-- filled in automatically from the sections below -->
+						</nav>
+					</header>
+
+					<section class="intro">
+						<div class="hero" aria-hidden="true"><span class="hero__word"></span></div>
+						<p class="intro__hint">Scroll down. Click any text to replay it.</p>
+					</section>
+
+					<!-- ── ABOUT ───────────────────────────────────────── -->
+					<section class="variation" id="about" data-variation="cursor-scramble" aria-labelledby="about-title">
+						<header class="variation__head">
+							<span class="variation__num"></span>
+							<h2 class="variation__title" id="about-title">About</h2>
+							<button class="variation__replay" type="button">Replay</button>
+						</header>
+						<div class="variation__text">
+							<p data-line>Hi, I'm Veer Meet.</p>
+							<p data-line>I build things on the web and with machines,</p>
+							<p data-line>and I care about how they move and feel.</p>
+							<p data-line>This page is where my work lives.</p>
+						</div>
+						<div class="variation__text variation__text--big">
+							<p data-line>VEER MEET</p>
+						</div>
+					</section>
+
+					<!-- ── PROJECTS: generated from js/projects.js ─────── -->
+					<div id="projects"></div>
+
+					<!-- ── CONTACT ─────────────────────────────────────── -->
+					<section class="variation" id="contact" data-variation="proofread" aria-labelledby="contact-title">
+						<header class="variation__head">
+							<span class="variation__num"></span>
+							<h2 class="variation__title" id="contact-title">Contact</h2>
+							<button class="variation__replay" type="button">Replay</button>
+						</header>
+						<div class="variation__text">
+							<p data-line>Want to build something together?</p>
+							<p data-line>Find me on Discord: deathstreeks_</p>
+						</div>
+						<div class="variation__text variation__text--big">
+							<p data-line>SAY HELLO</p>
+						</div>
+						<button class="copy copy--big" type="button" data-copy="deathstreeks_">Copy Discord handle</button>
+					</section>
+
+					<footer class="end">
+						<a class="end__top" href="#top">Back to top</a>
+						<p class="end__credit">© Veer Meet. Text effects based on <a href="https://github.com/codrops/TextCharacterAnimations">Codrops</a> (MIT).</p>
+					</footer>
+				</main>
+			</div>
+		</div>
+		<script src="js/gsap.min.js"></script>
+		<script src="js/ScrollTrigger.min.js"></script>
+		<script src="js/ScrollSmoother.min.js"></script>
+		<script src="js/SplitText.min.js"></script>
+		<script src="js/Flip.min.js"></script>
+		<script type="module" src="js/index.js"></script>
+	</body>
+</html>
