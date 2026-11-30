@@ -13,19 +13,19 @@ const getRandomGlyph = gsap.utils.random([...GLYPHS], true);
 
 const settings = {
     // seconds per letter
-    letter: 0.035,
+    letter: 0.016,
     // seconds between new guesses
-    shuffle: 0.05,
+    shuffle: 0.03,
     // guesses running ahead of the cursor
     guesses: 3,
     // letters a new letter takes to reach full brightness
     fade: 4,
     // seconds between the starts of two lines
-    stagger: 0.18,
+    stagger: 0.08,
     // seconds the cursor is off, then on, as it blinks out
-    blink: 0.25,
+    blink: 0.12,
     // blinks at the end of a line
-    blinks: 2,
+    blinks: 1,
 };
 
 // One line of text, split into characters, with its own cursor

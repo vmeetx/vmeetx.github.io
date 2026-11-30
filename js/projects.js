@@ -51,6 +51,26 @@ export const projects = [
         aside: {type: 'pdf', src: 'papers/green-contexts-v15.pdf', label: 'Read the preprint (v15 draft) →'},
     },
     {
+        title: 'H100 memory-locality probe',
+        status: 'in progress',
+        effect: 'find-all',
+        fullTitle: ['Near or far:', 'mapping H100 memory locality', 'from timing alone'],
+        summary:
+            'A pinned-SM, timing-only probe (clock64 around ld.global.cg, no profiler counters) for how an H100 SXM splits physical addresses between the near and far halves of its L2 and DRAM, fitted as a GF(2) XOR address hash. ' +
+            'On a clean run: cold-load median 729 cycles on SM 0, L2 repeat hits 271–307 cycles, against DGNA\'s published 728 (remote DRAM) and 295 (local L2), at a locked 1995 MHz across the run. ' +
+            'Before any data counts, a SASS gate confirms the timed load and a real consumer sit between the two clock reads, a pre-sweep control aborts if cold and cached reads come out in the wrong order, and a shift test marks the run invalid if mis-paired addresses fit better than the real ones. ' +
+            'The full axis matrix and the hash fit are still to run.',
+        lineage: 'Lineage: replicates DGNA (arXiv 2607.19922) local/remote latencies on this SKU, timing alone.',
+        note: [
+            'An earlier version passed its own check on a gap that wasn\'t physical (451 cycles, where the hardware gives about 175). Most of the work since has gone into checks that catch that kind of quiet lie: the compiler moving a load out of the timed window, a control running backwards, a sample paired with the wrong address.',
+            'Built on a shared university cluster, so the probe checks every GPU for other people\'s processes and marks the run invalid if it finds one.',
+        ],
+        links: {
+            repo: '', // TODO: repo once public
+            x: '',
+        },
+    },
+    {
         title: 'cuda-literal-graphs',
         status: 'shipped',
         effect: 'multi-cursor',
