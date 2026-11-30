@@ -179,3 +179,11 @@
 	.project__refs { margin-top: 0.75rem; }
 	.copy--big { margin-top: 0.75rem; }
 }
+
+/* Phones: first screens tighter still */
+@media (max-width: 52.99em) {
+	.intro { min-height: 22svh; gap: 10px; padding-bottom: 18px; }
+	.intro__hint { display: none; }
+	#about, #who { row-gap: 1.1rem; padding-bottom: 40px; }
+	#about .variation__text--big, #who .variation__text--big { font-size: 2.4rem; }
+}
