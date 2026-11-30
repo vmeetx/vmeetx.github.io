@@ -62,8 +62,11 @@ export const projects = [
             'The full axis matrix and the hash fit are still to run.',
         lineage: 'Lineage: replicates DGNA (arXiv 2607.19922) local/remote latencies on this SKU, timing alone.',
         note: [
-            'An earlier version passed its own check on a gap that wasn\'t physical (451 cycles, where the hardware gives about 175). Most of the work since has gone into checks that catch that kind of quiet lie: the compiler moving a load out of the timed window, a control running backwards, a sample paired with the wrong address.',
-            'Built on a shared university cluster, so the probe checks every GPU for other people\'s processes and marks the run invalid if it finds one.',
+            'So I needed the memory partition locality for my interference work. My cache simulator modelled the H100\'s L2 as one flat LRU, but it\'s two partitions across a crossbar, and eviction starts inside a partition before the whole L2 is full. I\'d also assumed eight partitions. It\'s two, so every eviction threshold I\'d computed was off by 4x.',
+            'Then I located the eviction cliff with a pointer chase, and the latency results came out different depending on address alignment, because which partition an address lands in is down to NVIDIA\'s undisclosed striping. My first partition probe came back flat: a 2-cycle gap, not two modes.',
+            'That was on about four hours of H100 a week, on a shared cluster other people\'s jobs keep landing on, with profiler counters admin-only. With three hours of GPU access left that day, I read DGNA and built a timing basis: pin one SM, time one cold load, and sort it by DGNA\'s 295 vs 470-cycle gap.',
+            'v1 "found" a hash (bit 0 xor bit 1 of the page index) without ever flushing L2. I was super happy. Retracted. v2\'s first build had the compiler delete every timed load. My first threshold, a midpoint, counted far-partition hits as misses. I hate hardware.',
+            'So now it tries to catch itself first. A SASS gate fails the build if a timed load disappears, the threshold comes from a valley in the histogram and never a midpoint, and a control that runs backwards aborts the run. Two published hashes for this exact chip (Fan et al. and DGNA) can\'t both be right, and the address-bit-12 flip test is built to pick a winner.',
         ],
         links: {
             repo: '', // TODO: repo once public
