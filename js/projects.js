@@ -69,7 +69,7 @@ export const projects = [
             'And I was cooked, because this threatened to ruin a lot of things I had built, and honestly some of it was good. Or I thought so then, at least. So in the hours I had left of GPU access I tried to find a load-invariant way to do this, since the cluster gets absolutely HAMMERED at night. I read DGNA and built a timing basis: pin one SM, time one cold load, and sort it by DGNA\'s 295 vs 470-cycle gap.',
         ],
         links: {
-            repo: '', // TODO: repo once public
+            repo: 'https://github.com/vmeetx/h100-memory-locality-probe',
             x: '',
         },
     },
@@ -94,22 +94,26 @@ export const projects = [
         aside: {type: 'gif', src: 'media/cuda-literal-graphs.gif', href: 'https://github.com/vmeetx/cuda-literal-graphs', label: 'Miku walking a diamond graph →'},
     },
     {
-        title: 'Megakernels, rigorously benchmarked',
-        status: 'planned',
+        title: 'Megakernel sync fidelity',
+        status: 'in progress',
         effect: 'telegram',
-        fullTitle: ['Megakernels, rigorously benchmarked'],
+        fullTitle: ['What correct sync costs a megakernel:', 'release/acquire, fidelity and CUDA Graphs', 'on an H100'],
         summary:
-            'The question: where are megakernels actually useful compared with CUDA graphs? The plan is to benchmark against Hazy Research\'s published low-latency Llama-1B megakernel and scrutinise its claims.',
-        lineage: 'Lineage: Hazy Research\'s "Look Ma, No Bubbles!" megakernel and the megakernels-vs-CUDA-graphs working group.',
-        note: ['Planned. No hypotheses, results or numbers yet. The references below are other people\'s work, not mine.'],
+            'An independent, preregistered study of cross-SM synchronization in HazyResearch\'s low-latency Llama-3.2-1B megakernel. Every producer → consumer handoff pairs a relaxed atomicAdd with a volatile poll, which doesn\'t synchronize under the PTX memory model (6 arrive sites, 11 poll sites, 5 fences commented out). ' +
+            'The megakernel\'s decode lead over CUDA Graphs + PDL is +0.69% on H100. Others report a release/acquire fix costs +4.9% (#15, which also saw 26/1000 generations with a token more than 1.0 logit off, 0/1000 patched) and +9.2% (#16). ' +
+            'Four arms (stock, release/acquire, deferred release, graphs + PDL) run under the msaroufim harness unchanged, testing whether the fix flips the H100 result and whether it lowers the excess KL that fails the harness\'s fidelity rule. ' +
+            'Design only: no GPU results yet.',
+        lineage: 'Lineage: the races and fixes are TanishGudise\'s (#15) and ShreshthRajan\'s (#16); the harness and protocol are Mark Saroufim\'s; the kernel is HazyResearch\'s.',
+        note: ['Design stage. The numbers above are other people\'s published results, each with its source; mine come once the GPU runs do.'],
         links: {
-            repo: '', // TODO: my repo once it exists
+            repo: 'https://github.com/vmeetx/megakernel-sync-fidelity',
             x: '', // TODO: X post
         },
         refs: [
-            ['Hazy Research: Look Ma, No Bubbles!', 'https://hazyresearch.stanford.edu/blog/2025-05-27-no-bubbles'],
-            ['HazyResearch/Megakernels', 'https://github.com/HazyResearch/Megakernels'],
+            ['HazyResearch/Megakernels #15', 'https://github.com/HazyResearch/Megakernels/issues/15'],
+            ['HazyResearch/Megakernels #16', 'https://github.com/HazyResearch/Megakernels/issues/16'],
             ['msaroufim/megakernels-vs-cuda-graphs', 'https://github.com/msaroufim/megakernels-vs-cuda-graphs'],
+            ['Hazy Research: Look Ma, No Bubbles!', 'https://hazyresearch.stanford.edu/blog/2025-05-27-no-bubbles'],
         ],
     },
 ];
