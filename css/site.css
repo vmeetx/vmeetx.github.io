@@ -165,3 +165,6 @@
 	margin-top: 1rem;
 }
 .end__credit a { color: inherit; }
+
+/* Smaller, quieter opening screen */
+.intro { min-height: 48svh; }

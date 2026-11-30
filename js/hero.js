@@ -17,7 +17,7 @@ const settings = {
     // seconds a letter of the old ending takes to slide away
     leave: 0.6,
     // the most of the screen's height the word may take
-    maxHeight: 0.55,
+    maxHeight: 0.2,
     // how far below and above the mask the letters wait and leave, in percent of their height
     travel: 150,
 };
@@ -100,8 +100,8 @@ export class Hero {
         });
         probe.remove();
         // measured at 100px, with 2px to spare so the word never touches the edge
-        // 0.93: the split letters draw a little wider than the probe measures, so keep a margin (stops the last letter clipping on phones)
-        const byWidth = (0.93 * 100 * this.DOM.el.clientWidth) / (Math.max(...widths) + 2);
+        // 0.36: the word takes about a third of the width (smaller than the full-bleed original), with margin so it never clips
+        const byWidth = (0.36 * 100 * this.DOM.el.clientWidth) / (Math.max(...widths) + 2);
         // the word stands about 0.75 of its font size tall
         const byHeight = (window.innerHeight * settings.maxHeight) / 0.75;
         this.DOM.el.style.fontSize = `${Math.min(byWidth, byHeight)}px`;
