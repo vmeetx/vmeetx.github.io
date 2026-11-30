@@ -3,8 +3,8 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>Veer Meet</title>
-		<meta name="description" content="Veer Meet — builder. Projects, experiments and contact." />
+		<title>Veex</title>
+		<meta name="description" content="Veex: harnesses, benchmarks, perf kernels. Projects, experiments and contact." />
 		<link rel="preload" href="fonts/PlusJakartaSans-Latin.woff2" as="font" type="font/woff2" crossorigin />
 		<link rel="preload" href="fonts/HostGrotesk-Latin.woff2" as="font" type="font/woff2" crossorigin />
 		<link rel="stylesheet" href="css/base.css" />
@@ -37,7 +37,7 @@
 			<div id="smooth-content">
 				<main>
 					<header class="frame" id="top">
-						<h1 class="frame__title">Veer Meet</h1>
+						<h1 class="frame__title">Veex</h1>
 						<nav class="frame__links" aria-label="Contact">
 							<button class="copy" type="button" data-copy="deathstreeks_">Discord · deathstreeks_</button>
 							<a href="https://hashnode.com/@veetx" target="_blank" rel="noopener">Blog</a>
@@ -102,7 +102,6 @@
 									<li>Trace-based test selector for Python, built for RWX's Blast Radius track at Builders Buildathon 2026. It runs only the tests a code change could have affected.</li>
 									<li>Cut simulated test time by 83% (1,104.5 s → 188.0 s) on sqlglot's 1,620-test suite, with zero missed failures.</li>
 									<li>Validated on ~130 real commits and generated mutants with 0 misses, bounding the miss rate below 2.5% per change (95% CI).</li>
-									<li>Ranked in the top 10% (90th percentile) of the track.</li>
 								</ul>
 								<p><a href="https://github.com/vmeetx/blast-radius" target="_blank" rel="noopener">Repo →</a></p>
 							</article>
@@ -111,13 +110,14 @@
 								<p class="done__meta">Project · Oct–Nov 2026 · CUDA C++, PTX/SASS, pandas</p>
 								<ul>
 									<li>Pointer-chase microbenchmark that maps how H100 physical addresses are split between near and far memory.</li>
-									<li>Resolved H100 near vs far DRAM latency (~560 vs ~745 cycles) across 2 GPUs, matching published local/remote figures.</li>
+									<li>Resolved H100 near vs far DRAM latency at ~560 vs ~745 cycles across 2 GPUs.</li>
+									<li>Replicates DGNA's published local/remote figures on this SKU (DRAM 554 / 728 cycles, L2 hits 295 / 470) using timing alone.</li>
 									<li>Verified the timed loads at the SASS level, with controls for cache flushing and SM pinning.</li>
 								</ul>
 							</article>
 							<article class="done__card">
 								<h3>KojoBench</h3>
-								<p class="done__meta">Research Intern · Kogics Foundation (Kojo) · Jun–Jul 2026</p>
+								<p class="done__meta">Research Intern · Kogics Foundation (Kojo) · Jun–Jul 2026 · early first work</p>
 								<ul>
 									<li>Built a 75-task Kojo (Scala) code-generation benchmark from TurtleBench. Claude Sonnet 4.6 scored 49/71, Qwen2.5-Coder-7B 6/71.</li>
 									<li>Hand-wrote all 75 ground-truth programs from reference images, corrected 22 after an audit, and re-scored every model.</li>
@@ -126,7 +126,7 @@
 							</article>
 							<article class="done__card">
 								<h3>LeafDisease</h3>
-								<p class="done__meta">ML Engineering Intern · Kogics Foundation · Jun–Aug 2025</p>
+								<p class="done__meta">ML Engineering Intern · Kogics Foundation · Jun–Aug 2025 · early first work</p>
 								<ul>
 									<li>99.8% validation accuracy on 10 rice/tomato disease classes (~18k images) by fine-tuning a pretrained EfficientNet-B4, compared against OpenCLIP zero-shot and linear-probe baselines.</li>
 									<li>Built an inference pipeline (preprocess → classify → annotated output) used by non-technical operators.</li>
@@ -142,15 +142,6 @@
 									<li>Bootstrap statistics, experiment design, Git, Linux</li>
 								</ul>
 							</article>
-							<article class="done__card">
-								<h3>Education &amp; awards</h3>
-								<p class="done__meta">UPES · Ann Mary School, Dehradun</p>
-								<ul>
-									<li>B.Tech CSE, UPES, Dehradun (Aug 2025 – present). CGPA 7.8/10.</li>
-									<li>ISC (12th), 78% · ICSE (10th), 82%</li>
-									<li>Winner, SRCC Consulting Olympiad, Shri Ram College of Commerce, University of Delhi (2023)</li>
-								</ul>
-							</article>
 						</div>
 					</section>
 
@@ -164,16 +155,17 @@
 						<div class="variation__text">
 							<p data-line>Want to build something together?</p>
 							<p data-line>Find me on Discord: deathstreeks_</p>
+							<p data-line>or email vmeet.research@gmail.com</p>
 						</div>
 						<div class="variation__text variation__text--big">
 							<p data-line>SAY HELLO</p>
 						</div>
-						<button class="copy copy--big" type="button" data-copy="deathstreeks_">Copy Discord handle</button>
+						<nav class="project__links"><button class="copy" type="button" data-copy="deathstreeks_">Copy Discord handle</button><a href="mailto:vmeet.research@gmail.com">vmeet.research@gmail.com →</a></nav>
 					</section>
 
 					<footer class="end">
 						<a class="end__top" href="#top">Back to top</a>
-						<p class="end__credit">© Veer Meet. Text effects based on <a href="https://github.com/codrops/TextCharacterAnimations">Codrops</a> (MIT).</p>
+						<p class="end__credit">© Veex. Text effects based on <a href="https://github.com/codrops/TextCharacterAnimations">Codrops</a> (MIT).</p>
 					</footer>
 				</main>
 			</div>

@@ -83,11 +83,22 @@ export function buildSections() {
             n.setAttribute('data-line', '');
             return n;
         };
-        section.append(
-            head,
-            el('div', {className: 'variation__text'}, p.lines.map(line)),
-            el('div', {className: 'variation__text variation__text--big'}, [line(p.big || p.title.toUpperCase())]),
-        );
+        // Layout: [full title, animated] → [dense summary + lineage] → [personal note], with the aside on the right
+        const body = el('div', {className: 'project__body'});
+        body.append(el('div', {className: 'variation__text project__fulltitle'}, (p.fullTitle || p.lines || [p.title]).map(line)));
+        if (p.summary) {
+            const box = el('div', {className: 'project__summary'}, [el('p', {textContent: p.summary})]);
+            if (p.lineage) box.append(el('p', {className: 'project__lineage', textContent: p.lineage}));
+            body.append(box);
+        }
+        if (p.note?.length) {
+            body.append(el('div', {className: 'project__note'}, [
+                el('span', {className: 'project__note-label', textContent: 'Why and how'}),
+                ...p.note.map(t => el('p', {textContent: t})),
+            ]));
+        }
+        section.append(head, body);
+        if (p.big) section.append(el('div', {className: 'variation__text variation__text--big'}, [line(p.big)]));
         // status label: shipped / in progress / planned
         if (p.status) {
             const badge = el('span', {className: `project__status project__status--${slug(p.status)}`, textContent: p.status});
@@ -96,7 +107,7 @@ export function buildSections() {
 
         // plain, non-animated details (claims with numbers live here so they stay readable)
         if (p.details?.length) {
-            section.append(el('ul', {className: 'project__details'}, p.details.map(d => el('li', {textContent: d}))));
+            body.append(el('ul', {className: 'project__details'}, p.details.map(d => el('li', {textContent: d}))));
         }
 
         // external references (other people's work), verified URLs only

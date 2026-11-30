@@ -1,18 +1,22 @@
 // ─────────────────────────────────────────────────────────────
-//  PROJECTS. One object per project; each becomes a numbered,
-//  animated section.
+//  PROJECTS. One object per project; each becomes a numbered section.
 //
-//  title    one line
-//  status   'shipped' | 'in progress' | 'planned'
-//  effect   cursor-scramble · proofread · telegram · loupe · overtype ·
-//           autocomplete · multi-cursor · swipe · t9 · find-all ·
-//           collaborators · live-captions · voice-note · speed-reader ·
-//           screen-reader · filament · photocopy · photon · caustics
-//  lines    animated summary, a few short lines
-//  big      1–3 word headline in capitals
-//  details  plain, non-animated bullet points (claims and numbers)
-//  links    { paper, repo, x, blog }. Leave '' and the link is hidden.
-//  image    path to a real hero image or graph; '' renders nothing
+//  Layout:  [fullTitle, animated]  [summary + lineage]  [note]  | aside
+//
+//  title      short name (header + index)
+//  status     'shipped' | 'in progress' | 'planned'
+//  effect     text effect for the full title (see list below)
+//  fullTitle  the full title, split into short lines
+//  summary    technically dense: what a reviewer wants to see
+//  lineage    one line: what it builds on
+//  note       personal: why it was made, the constraints, how
+//  links      { paper, repo, x, blog }. '' hides the link.
+//  aside      { type: 'pdf' | 'gif', src, href, label }: side preview
+//
+//  effects: cursor-scramble · proofread · telegram · loupe · overtype ·
+//  autocomplete · multi-cursor · swipe · t9 · find-all · collaborators ·
+//  live-captions · voice-note · speed-reader · screen-reader ·
+//  filament · photocopy · photon · caustics
 // ─────────────────────────────────────────────────────────────
 
 export const projects = [
@@ -20,20 +24,24 @@ export const projects = [
         title: 'What green contexts leave shared',
         status: 'in progress',
         effect: 'loupe',
-        lines: [
-            'A preprint on where cross-partition interference lives',
-            'between Llama-3-8B kernels on an NVIDIA H100 SXM,',
-            'and which levers reduce it. arXiv planned for December 2026.',
+        fullTitle: [
+            'What Green Contexts Leave Shared:',
+            'Where Cross-Partition Interference Lives',
+            'on an H100, and Which Levers Reduce It',
         ],
-        big: 'WHAT STAYS SHARED',
-        details: [
-            'Setup: two nodes of a shared cluster, H100 SXM. Green contexts split the SMs (40 / 92). The kernels are cuBLAS calls at Llama-3-8B prefill and decode shapes.',
-            'Method: no profiler counters (they are restricted on the cluster), only CUDA events and device timestamps. Decision rules are committed before the data is collected, and a claim counts only if it passes on both nodes.',
-            'Against an HBM-streaming neighbour, a single-sequence decode GEMV took 67% of the delivered bandwidth on both nodes, where demand-proportional sharing predicts 52%. A read-only stream took 38% against 44%. A fresh run at the current build reproduced the share (67.1% and 67.2%).',
-            'Solo bandwidth does not rank a neighbour\x27s harm. Under the scorer\x27s minimum-traffic correction, the GEMV cost a compute-bound prefill GEMM 4.85x (gpu01) and 4.73x (gpu02) more memory slowdown than the stream (raw 13.4x and 14.1x). The corrected gap stays above 2.0 unless the GEMM moves more than about 1.4–2.2x its minimum traffic.',
-            'Timing cuBLASLt candidates alone misranks them next to the GEMV. On one GEMM shape, the solo-fastest candidate lost 9.5% (gpu01) and 10.2% (gpu02).',
-            'A counter-free probe ranks GEMM candidates by the harm they impose on real victims (Spearman 0.88–0.95, both nodes).',
+        summary:
+            'Llama-3-8B cuBLAS prefill and decode kernels on an H100 SXM, split 40 / 92 SMs by green contexts, measured counter-free (CUDA events and %globaltimer, two-clock agreement) under pre-registered rules on two nodes. ' +
+            'Against an HBM-streaming neighbour, a batch-1 decode GEMV takes 67% of delivered bandwidth where demand-proportional sharing predicts 52% (a read-only stream: 38% vs 44%; reproduced at 67.1% / 67.2%). ' +
+            'Solo bandwidth does not rank harm: under the minimum-traffic correction the GEMV costs a compute-bound prefill GEMM 4.85x / 4.73x the memory slowdown of the stream (raw 13.4x / 14.1x), and the gap stays above 2.0 unless the GEMM moves more than about 1.4–2.2x its minimum traffic. ' +
+            'Solo-timed cuBLASLt selection misranks candidates on one shape (solo-fastest loses 9.5% / 10.2%), and a calibrated copy probe ranks the harm candidates impose (Spearman 0.88–0.95). ' +
             'Why the GEMV takes more than its demand share is open.',
+        lineage:
+            'Lineage: tests three inputs that Mosaic, Nexus and Elvinger et al. take as given (proportional sharing, solo-time kernel selection, partition isolation). The probe is Bubble-Up\'s calibrated-stressor method, moved to a GPU.',
+        note: [
+            'Serving systems are starting to put prefill and decode on one GPU with green contexts, and the memory side of that split gets taken as given. I wanted to see what the partition actually isolates.',
+            'The constraint shaped everything. It\'s a shared university cluster: profiler counters are admin-only, clocks can\'t be locked, and other people\'s processes can sit on the GPU. So no Nsight and no counters, only timers and device timestamps.',
+            'Getting a read I\'d trust took more work than the measuring. Every launch is timed on two clocks that have to agree. Decision rules and scorers are committed before the data exists. Every GPU is watched for foreign tenants first. Planted faults have to be caught before any data run, and that caught five harness bugs, plus an earlier one where the compiler had quietly dropped a timing dependency.',
+            'A claim counts only if it passes on both nodes. Everything else is labelled one-node or exploratory, and the refuted hypotheses stay in the paper.',
         ],
         links: {
             paper: 'papers/green-contexts-v15.pdf', // swap for the arXiv link once live
@@ -41,46 +49,36 @@ export const projects = [
             x: '', // TODO: X post
         },
         aside: {type: 'pdf', src: 'papers/green-contexts-v15.pdf', label: 'Read the preprint (v15 draft) →'},
-        image: '',
     },
     {
         title: 'cuda-literal-graphs',
         status: 'shipped',
         effect: 'multi-cursor',
-        lines: [
-            'CUDA graphs aren\x27t graphs, so I built ones that are.',
-            'It captures a PyTorch workload as a CUDA graph',
-            'and draws it in the terminal with the real kernel names.',
-            'Then Miku walks it.',
-        ],
-        big: 'LITERAL GRAPHS',
-        details: [
-            'cgviz captures a real PyTorch workload as a CUDA graph and draws the kernels cuBLAS and PyTorch really launch as boxes, in the order the GPU ran them, with runs of tiny elementwise kernels folded into one box. Forks, joins and dependencies are drawn as they are.',
-            'Miku splits at forks, waits at joins, and walks at one speed everywhere: the graph stores dependencies, not durations, so there is no time axis.',
-            'Every run prints a header: streams seen during capture, the GPU, the CUDA and cuBLAS versions, and the main GEMM shapes.',
-            'It ships with saved captures, so you can watch it on any machine without a GPU.',
+        fullTitle: ['cuda-literal-graphs:', 'CUDA graphs that are literally graphs'],
+        summary:
+            'cgviz captures a PyTorch workload as a CUDA graph and draws its dependency DAG in the terminal with the real kernel names, folding runs of tiny elementwise kernels into one box. A provenance header records streams, GPU, CUDA and cuBLAS versions and the main GEMM shapes. ' +
+            'It exposed split-K memsets, tensor-core GEMMs picked over GEMV for 1-token decode, an 8-kernel eager RMSNorm, and that only about a third of a decoder layer\'s kernels are cuBLAS.',
+        lineage: 'Lineage: PyTorch\'s captured-graph API for extraction, networkx for layout.',
+        note: [
+            'I assumed CUDA graphs would be graphs with lines. They\'re dependency DAGs, so I made them literal. Built in spare time at university, on a 3050.',
+            'Miku walks the graph. She splits at forks, waits at joins, and walks at one speed everywhere, because the graph stores dependencies, not durations. There\'s no time axis, on purpose.',
+            'It ships with saved captures, so it runs on any machine without a GPU.',
         ],
         links: {
             repo: 'https://github.com/vmeetx/cuda-literal-graphs',
             x: '', // TODO: X post
         },
         aside: {type: 'gif', src: 'media/cuda-literal-graphs.gif', href: 'https://github.com/vmeetx/cuda-literal-graphs', label: 'Miku walking a diamond graph →'},
-        image: '',
     },
     {
         title: 'Megakernels, rigorously benchmarked',
         status: 'planned',
         effect: 'telegram',
-        lines: [
-            'Where are megakernels actually useful',
-            'compared with CUDA graphs?',
-            'No results yet.',
-        ],
-        big: 'MEGAKERNELS',
-        details: [
-            'The plan is to benchmark megakernels rigorously against Hazy Research\'s published low-latency Llama-1B megakernel, scrutinise its claims, and work out where megakernels beat CUDA graphs and where they don\'t.',
-            'No results or numbers yet. The references below are other people\'s work, not mine.',
-        ],
+        fullTitle: ['Megakernels, rigorously benchmarked'],
+        summary:
+            'The question: where are megakernels actually useful compared with CUDA graphs? The plan is to benchmark against Hazy Research\'s published low-latency Llama-1B megakernel and scrutinise its claims.',
+        lineage: 'Lineage: Hazy Research\'s "Look Ma, No Bubbles!" megakernel and the megakernels-vs-CUDA-graphs working group.',
+        note: ['Planned. No hypotheses, results or numbers yet. The references below are other people\'s work, not mine.'],
         links: {
             repo: '', // TODO: my repo once it exists
             x: '', // TODO: X post
@@ -90,6 +88,5 @@ export const projects = [
             ['HazyResearch/Megakernels', 'https://github.com/HazyResearch/Megakernels'],
             ['msaroufim/megakernels-vs-cuda-graphs', 'https://github.com/msaroufim/megakernels-vs-cuda-graphs'],
         ],
-        image: '',
     },
 ];

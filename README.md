@@ -1,4 +1,4 @@
-# Veer Meet — personal site (base template)
+# Veex — personal site
 
 A dark, typographic one-pager. Every section's text animates character by
 character as you scroll. The effects engine comes from Codrops'
@@ -24,7 +24,7 @@ file.
 | What | File |
 |---|---|
 | Name, about text, contact | `index.html` |
-| Hero word morph (`veer` → `meet`) | `js/hero.js`, `WORDS` |
+| Hero word morph (`see` → `veex`) | `js/hero.js`, `WORDS` |
 | Colours / accent | `css/base.css`, `--color-accent` |
 | Your own CSS tweaks | `css/site.css` |
 

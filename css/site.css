@@ -1,4 +1,4 @@
-/* Veer Meet additions on top of the Codrops base */
+/* Veex additions on top of the Codrops base */
 .copy {
 	font: inherit;
 	color: inherit;
@@ -97,6 +97,45 @@
 }
 @media (prefers-reduced-motion: reduce) {
 	.project__aside { opacity: 1; transform: none; transition: none; }
+}
+
+/* Project body: left column, leaving the right side for the aside */
+.project__body {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-direction: column;
+	gap: 2.2rem;
+	max-width: min(62%, 52rem);
+	margin-top: 3rem;
+}
+.project__fulltitle {
+	font-size: clamp(1.4rem, 2.4vw, 2.3rem);
+	line-height: 1.2;
+}
+.project__summary {
+	border-left: 2px solid var(--color-accent);
+	padding-left: 1.1rem;
+	font-size: 0.98rem;
+	line-height: 1.6;
+}
+.project__summary p { margin: 0; }
+.project__lineage { margin-top: 0.8rem !important; opacity: 0.6; font-size: 0.88rem; }
+.project__note {
+	font-size: 0.95rem;
+	line-height: 1.65;
+	opacity: 0.88;
+}
+.project__note p { margin: 0 0 0.9rem; }
+.project__note-label {
+	display: block;
+	margin-bottom: 0.7rem;
+	font-size: 0.75rem;
+	letter-spacing: 0.06em;
+	opacity: 0.5;
+}
+.project__body .project__details { margin-top: 0; }
+@media (max-width: 52.99em) {
+	.project__body { max-width: 100%; }
 }
 
 /* Stuff I've done */

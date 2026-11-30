@@ -4,7 +4,7 @@
 // time. It's decoration, so screen readers skip it.
 
 // The two words, which start the same way
-const WORDS = ['veer', 'meet'];
+const WORDS = ['see', 'veex'];
 
 const settings = {
     // seconds before the first letter
