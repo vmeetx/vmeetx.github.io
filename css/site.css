@@ -58,6 +58,68 @@
 	margin: 2rem 0 0;
 }
 .project__figure img { max-width: 100%; height: auto; }
+/* Side visual: fades and slides in when its section arrives */
+.variation { position: relative; }
+.project__aside {
+	position: absolute;
+	right: 4vw;
+	top: 8rem;
+	width: min(26vw, 340px);
+	display: block;
+	opacity: 0;
+	transform: translateX(40px);
+	transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+	color: inherit;
+	text-decoration: none;
+	z-index: 2;
+}
+.project__aside.is-in { opacity: 1; transform: none; }
+.project__aside img,
+.project__aside canvas {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 6px;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+	transition: transform 0.4s ease;
+}
+.project__aside--pdf canvas { background: #fff; aspect-ratio: 8.5 / 11; }
+.project__aside:hover img,
+.project__aside:hover canvas { transform: scale(1.03); }
+.project__aside-label {
+	display: block;
+	margin-top: 0.7rem;
+	font-size: 0.8rem;
+	color: var(--color-accent);
+}
+@media (max-width: 52.99em) {
+	.project__aside { position: static; width: 100%; max-width: 360px; margin-top: 2rem; grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.project__aside { opacity: 1; transform: none; transition: none; }
+}
+
+/* Stuff I've done */
+.done {
+	grid-column: 1 / -1;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+	gap: 1.2rem;
+	margin-top: 3rem;
+}
+.done__card {
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 10px;
+	padding: 1.2rem 1.3rem;
+	background: rgba(255, 255, 255, 0.025);
+	font-size: 0.92rem;
+	line-height: 1.5;
+}
+.done__card h3 { margin: 0 0 0.2rem; font-size: 1.05rem; font-weight: 600; }
+.done__meta { opacity: 0.55; font-size: 0.8rem; margin-bottom: 0.7rem; }
+.done__card ul { margin: 0; padding-left: 1rem; opacity: 0.85; }
+.done__card li + li { margin-top: 0.4rem; }
+.done__card a { color: var(--color-accent); }
 .end__credit {
 	opacity: 0.5;
 	font-size: 0.75rem;

@@ -22,6 +22,9 @@ import {Caustics} from './variations/caustics.js';
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText, Flip);
 
+// Animate at up to 120 fps (the browser still caps this at the display's refresh rate)
+gsap.ticker.fps(120);
+
 // Project sections, numbering and the index nav, before anything is measured
 buildSections();
 

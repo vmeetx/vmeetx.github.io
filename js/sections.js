@@ -10,6 +10,50 @@ const el = (tag, props = {}, children = []) => {
 
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+// A clickable side panel: an image/gif, or page 1 of a PDF drawn live with PDF.js
+function buildAside({type, src, href, label}) {
+    const link = el('a', {className: `project__aside project__aside--${type}`, href: href || src, target: '_blank', rel: 'noopener'});
+    link.setAttribute('aria-label', label || 'Open');
+    if (type === 'pdf') {
+        const canvas = el('canvas');
+        link.append(canvas);
+        link.dataset.pdf = src;
+    } else {
+        link.append(el('img', {src, alt: label || '', loading: 'lazy'}));
+    }
+    if (label) link.append(el('span', {className: 'project__aside-label', textContent: label}));
+    return link;
+}
+
+async function renderPdf(link) {
+    if (link.dataset.rendered) return;
+    link.dataset.rendered = '1';
+    try {
+        const pdfjs = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.0.379/build/pdf.min.mjs');
+        pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.0.379/build/pdf.worker.min.mjs';
+        const doc = await pdfjs.getDocument(link.dataset.pdf).promise;
+        const page = await doc.getPage(1);
+        const canvas = link.querySelector('canvas');
+        const viewport = page.getViewport({scale: (canvas.clientWidth || 320) / page.getViewport({scale: 1}).width * 2});
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        await page.render({canvasContext: canvas.getContext('2d'), viewport}).promise;
+    } catch {
+        link.classList.add('project__aside--fallback'); // still clickable, just no preview
+    }
+}
+
+// fade each aside in when its section is on screen; out again when it leaves
+function watchAsides() {
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+        const aside = e.target.querySelector('.project__aside');
+        if (!aside) return;
+        aside.classList.toggle('is-in', e.isIntersecting);
+        if (e.isIntersecting && aside.dataset.pdf) renderPdf(aside);
+    }), {threshold: 0, rootMargin: '-30% 0px -30% 0px'}); // in when any part crosses the middle band, works for tall sections
+    document.querySelectorAll('.variation').forEach(s => s.querySelector('.project__aside') && io.observe(s));
+}
+
 export function buildSections() {
     const mount = document.getElementById('projects');
 
@@ -76,9 +120,12 @@ export function buildSections() {
             section.append(el('nav', {className: 'project__links'}, links.map(([k, url]) =>
                 el('a', {href: url, target: '_blank', rel: 'noopener', textContent: `${linkLabels[k] || k} →`}))));
         }
+        // side visual (Miku gif / paper preview) that fades in when the section arrives
+        if (p.aside?.src) section.append(buildAside(p.aside));
         mount.before(section);
     });
     mount.remove();
+    watchAsides();
 
     // number every section and fill the index nav
     const nav = document.querySelector('.frame__demos');

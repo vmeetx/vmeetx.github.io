@@ -79,6 +79,81 @@
 					<!-- ── PROJECTS: generated from js/projects.js ─────── -->
 					<div id="projects"></div>
 
+					<!-- ── STUFF I'VE DONE (from the resume) ───────────── -->
+					<section class="variation" id="done" data-variation="swipe" aria-labelledby="done-title">
+						<header class="variation__head">
+							<span class="variation__num"></span>
+							<h2 class="variation__title" id="done-title">Stuff I've done</h2>
+							<button class="variation__replay" type="button">Replay</button>
+						</header>
+						<div class="variation__text">
+							<p data-line>Second-year B.Tech CSE at UPES, Dehradun.</p>
+							<p data-line>GPU systems for LLM inference, benchmarks,</p>
+							<p data-line>and harnesses that check themselves.</p>
+						</div>
+						<div class="variation__text variation__text--big">
+							<p data-line>STUFF I'VE DONE</p>
+						</div>
+						<div class="done">
+							<article class="done__card">
+								<h3>blast-radius</h3>
+								<p class="done__meta">Project · Nov 2026 · Python, sys.monitoring, Docker</p>
+								<ul>
+									<li>Trace-based test selector for Python, built for RWX's Blast Radius track at Builders Buildathon 2026. It runs only the tests a code change could have affected.</li>
+									<li>Cut simulated test time by 83% (1,104.5 s → 188.0 s) on sqlglot's 1,620-test suite, with zero missed failures.</li>
+									<li>Validated on ~130 real commits and generated mutants with 0 misses, bounding the miss rate below 2.5% per change (95% CI).</li>
+									<li>Ranked in the top 10% (90th percentile) of the track.</li>
+								</ul>
+								<p><a href="https://github.com/vmeetx/blast-radius" target="_blank" rel="noopener">Repo →</a></p>
+							</article>
+							<article class="done__card">
+								<h3>H100 memory-locality probe</h3>
+								<p class="done__meta">Project · Oct–Nov 2026 · CUDA C++, PTX/SASS, pandas</p>
+								<ul>
+									<li>Pointer-chase microbenchmark that maps how H100 physical addresses are split between near and far memory.</li>
+									<li>Resolved H100 near vs far DRAM latency (~560 vs ~745 cycles) across 2 GPUs, matching published local/remote figures.</li>
+									<li>Verified the timed loads at the SASS level, with controls for cache flushing and SM pinning.</li>
+								</ul>
+							</article>
+							<article class="done__card">
+								<h3>KojoBench</h3>
+								<p class="done__meta">Research Intern · Kogics Foundation (Kojo) · Jun–Jul 2026</p>
+								<ul>
+									<li>Built a 75-task Kojo (Scala) code-generation benchmark from TurtleBench. Claude Sonnet 4.6 scored 49/71, Qwen2.5-Coder-7B 6/71.</li>
+									<li>Hand-wrote all 75 ground-truth programs from reference images, corrected 22 after an audit, and re-scored every model.</li>
+									<li>Designed chamfer-shape and code-style scoring after testing IoU and chamfer, and built a QLoRA pipeline for Qwen2.5-Coder-1.5B.</li>
+								</ul>
+							</article>
+							<article class="done__card">
+								<h3>LeafDisease</h3>
+								<p class="done__meta">ML Engineering Intern · Kogics Foundation · Jun–Aug 2025</p>
+								<ul>
+									<li>99.8% validation accuracy on 10 rice/tomato disease classes (~18k images) by fine-tuning a pretrained EfficientNet-B4, compared against OpenCLIP zero-shot and linear-probe baselines.</li>
+									<li>Built an inference pipeline (preprocess → classify → annotated output) used by non-technical operators.</li>
+								</ul>
+							</article>
+							<article class="done__card">
+								<h3>Skills</h3>
+								<p class="done__meta">What I work with</p>
+								<ul>
+									<li>CUDA C++, C++, C, Python, JavaScript, Scala</li>
+									<li>PyTorch, Keras, Hugging Face Transformers/PEFT, NumPy, pandas, cuBLAS/cuBLASLt</li>
+									<li>GPU performance analysis, profiling and benchmarking, PTX/SASS reading, HPC/PBS clusters</li>
+									<li>Bootstrap statistics, experiment design, Git, Linux</li>
+								</ul>
+							</article>
+							<article class="done__card">
+								<h3>Education &amp; awards</h3>
+								<p class="done__meta">UPES · Ann Mary School, Dehradun</p>
+								<ul>
+									<li>B.Tech CSE, UPES, Dehradun (Aug 2025 – present). CGPA 7.8/10.</li>
+									<li>ISC (12th), 78% · ICSE (10th), 82%</li>
+									<li>Winner, SRCC Consulting Olympiad, Shri Ram College of Commerce, University of Delhi (2023)</li>
+								</ul>
+							</article>
+						</div>
+					</section>
+
 					<!-- ── CONTACT ─────────────────────────────────────── -->
 					<section class="variation" id="contact" data-variation="proofread" aria-labelledby="contact-title">
 						<header class="variation__head">

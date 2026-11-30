@@ -21,49 +21,51 @@ export const projects = [
         status: 'in progress',
         effect: 'loupe',
         lines: [
-            'A preprint on cross-partition interference',
-            'between Llama-3-8B kernels on an NVIDIA H100 SXM.',
-            'arXiv submission planned for early December 2026.',
+            'A preprint on where cross-partition interference lives',
+            'between Llama-3-8B kernels on an NVIDIA H100 SXM,',
+            'and which levers reduce it. arXiv planned for December 2026.',
         ],
         big: 'WHAT STAYS SHARED',
         details: [
             'Setup: two nodes of a shared cluster, H100 SXM. Green contexts split the SMs (40 / 92). The kernels are cuBLAS calls at Llama-3-8B prefill and decode shapes.',
-            'Method: no profiler counters (they are restricted on the cluster), only CUDA events and device timestamps. Decision rules were committed before the data was read, and results are checked on both nodes.',
-            'A single-sequence decode GEMV on 92 SMs slowed a compute-bound prefill GEMM on the other 40 by 0.947 and 0.980 (two nodes), roughly doubling its run time.',
-            'After a utilisation correction, the GEMV costs the GEMM 4.85x (gpu01) and 4.73x (gpu02) more than a read-only stream. A neighbour\'s solo bandwidth does not predict the harm.',
-            'When HBM saturates, the GEMV holds 67% of the bandwidth where proportional sharing predicts 49%. The stream holds 38% against a predicted 40%.',
-            'Timing cuBLASLt candidates alone misranks them next to memory-heavy neighbours. On shape 2, the solo-fastest candidate lost 9.5% (gpu01) and 10.2% (gpu02) next to the decode GEMV.',
-            'A counter-free probe ranks candidates by the harm they impose on neighbours (Spearman 0.88–0.95 across both nodes and both victims).',
-            'Why the GEMV takes more than its proportional share of bandwidth is open.',
+            'Method: no profiler counters (they are restricted on the cluster), only CUDA events and device timestamps. Decision rules are committed before the data is collected, and a claim counts only if it passes on both nodes.',
+            'Against an HBM-streaming neighbour, a single-sequence decode GEMV took 67% of the delivered bandwidth on both nodes, where demand-proportional sharing predicts 52%. A read-only stream took 38% against 44%. A fresh run at the current build reproduced the share (67.1% and 67.2%).',
+            'Solo bandwidth does not rank a neighbour\x27s harm. Under the scorer\x27s minimum-traffic correction, the GEMV cost a compute-bound prefill GEMM 4.85x (gpu01) and 4.73x (gpu02) more memory slowdown than the stream (raw 13.4x and 14.1x). The corrected gap stays above 2.0 unless the GEMM moves more than about 1.4–2.2x its minimum traffic.',
+            'Timing cuBLASLt candidates alone misranks them next to the GEMV. On one GEMM shape, the solo-fastest candidate lost 9.5% (gpu01) and 10.2% (gpu02).',
+            'A counter-free probe ranks GEMM candidates by the harm they impose on real victims (Spearman 0.88–0.95, both nodes).',
+            'Why the GEMV takes more than its demand share is open.',
         ],
         links: {
-            paper: '', // TODO: arXiv link once live
+            paper: 'papers/green-contexts-v15.pdf', // swap for the arXiv link once live
             repo: '', // TODO: github.com/vmeetx/green-context-interference once public
             x: '', // TODO: X post
         },
-        image: '', // TODO: hero graph from the paper
+        aside: {type: 'pdf', src: 'papers/green-contexts-v15.pdf', label: 'Read the preprint (v15 draft) →'},
+        image: '',
     },
     {
         title: 'cuda-literal-graphs',
-        status: 'in progress',
+        status: 'shipped',
         effect: 'multi-cursor',
         lines: [
-            'I assumed CUDA graphs would be actual graphs with lines.',
-            'They are dependency DAGs.',
-            'So I am building a terminal tool that draws',
-            'a captured CUDA graph as a real node-and-edge graph.',
+            'CUDA graphs aren\x27t graphs, so I built ones that are.',
+            'It captures a PyTorch workload as a CUDA graph',
+            'and draws it in the terminal with the real kernel names.',
+            'Then Miku walks it.',
         ],
         big: 'LITERAL GRAPHS',
         details: [
-            'Plan: capture with PyTorch, extract nodes and edges, lay out with networkx, draw with matplotlib, and display in the terminal through matplotlib-terminal.',
-            'The scope is deliberately small: graph structure plus light perf (eager vs replay time).',
-            'Nothing runs yet, so there are no numbers or screenshots. A code-along video is planned.',
+            'cgviz captures a real PyTorch workload as a CUDA graph and draws the kernels cuBLAS and PyTorch really launch as boxes, in the order the GPU ran them, with runs of tiny elementwise kernels folded into one box. Forks, joins and dependencies are drawn as they are.',
+            'Miku splits at forks, waits at joins, and walks at one speed everywhere: the graph stores dependencies, not durations, so there is no time axis.',
+            'Every run prints a header: streams seen during capture, the GPU, the CUDA and cuBLAS versions, and the main GEMM shapes.',
+            'It ships with saved captures, so you can watch it on any machine without a GPU.',
         ],
         links: {
-            repo: '', // TODO: github.com/vmeetx/cuda-literal-graphs once it has code
+            repo: 'https://github.com/vmeetx/cuda-literal-graphs',
             x: '', // TODO: X post
         },
-        image: '', // TODO: terminal screenshot once it works
+        aside: {type: 'gif', src: 'media/cuda-literal-graphs.gif', href: 'https://github.com/vmeetx/cuda-literal-graphs', label: 'Miku walking a diamond graph →'},
+        image: '',
     },
     {
         title: 'Megakernels, rigorously benchmarked',
