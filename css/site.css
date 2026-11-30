@@ -168,3 +168,14 @@
 
 /* Smaller, quieter opening screen */
 .intro { min-height: 48svh; }
+
+/* Phones: drop the one-section-per-screen spacing */
+@media (max-width: 52.99em) {
+	.intro { min-height: 34svh; gap: 16px; padding-bottom: 28px; }
+	.variation { min-height: 0; row-gap: 1.6rem; padding: 12px 0 64px; }
+	.project__body { margin-top: 0.5rem; gap: 1.4rem; }
+	.done { margin-top: 1rem; }
+	.project__links,
+	.project__refs { margin-top: 0.75rem; }
+	.copy--big { margin-top: 0.75rem; }
+}
