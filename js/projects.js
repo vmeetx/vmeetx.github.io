@@ -52,7 +52,7 @@ export const projects = [
     },
     {
         title: 'H100 memory-locality probe',
-        status: 'in progress',
+        status: 'shipped',
         effect: 'find-all',
         fullTitle: ['Near or far:', 'mapping H100 memory locality', 'from timing alone'],
         summary:
