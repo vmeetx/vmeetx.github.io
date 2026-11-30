@@ -33,3 +33,11 @@ file.
 these lines: …"
 "Swap the About effect to `loupe`."
 "Add a 3D hero behind the name, using R3F and a Blender model."
+
+## Blog
+- `blog.html`: published posts as cards. `post.html?slug=…`: one post.
+- `write.html`: your editor (not linked from the site, marked noindex).
+  - Drafts autosave in your browser on every keystroke.
+  - Connect a GitHub fine-grained token (this repo only, **Contents: read and write**) and posts also save to `posts/` in the repo a few seconds after you stop typing.
+  - **Publish** makes a post appear on the blog. Drafts saved to GitHub are hidden from the blog, but the repo is public, so anyone browsing the repo can read them.
+- Repo name is set in `js/blog/config.js`.

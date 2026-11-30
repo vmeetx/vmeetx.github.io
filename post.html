@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Veex</title>
+		<link rel="stylesheet" href="css/base.css" />
+		<link rel="stylesheet" href="css/blog.css" />
+		<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+	</head>
+	<body>
+		<main class="blog">
+			<nav class="blog__top">
+				<a href="blog.html">← All posts</a>
+				<a href="index.html">Veex</a>
+			</nav>
+			<h1 id="title"></h1>
+			<p class="post__meta" id="meta"></p>
+			<article class="prose" id="body"></article>
+		</main>
+		<script type="module">
+			import {parsePost, renderMarkdown, formatDate} from './js/blog/posts.js';
+
+			const slug = new URLSearchParams(location.search).get('slug') || '';
+			const fail = () => {
+				document.getElementById('title').textContent = 'Post not found';
+				document.getElementById('body').innerHTML = '<p><a href="blog.html">Back to all posts</a></p>';
+			};
+			if (!/^[a-z0-9-]+$/.test(slug)) fail();
+			else {
+				const r = await fetch(`posts/${slug}.md`, {cache: 'no-store'});
+				if (!r.ok) fail();
+				else {
+					const {meta, body} = parsePost(await r.text());
+					if (meta.status !== 'published') fail();
+					else {
+						document.title = `${meta.title} · Veex`;
+						document.getElementById('title').textContent = meta.title;
+						document.getElementById('meta').textContent = formatDate(meta.date);
+						document.getElementById('body').innerHTML = renderMarkdown(body);
+					}
+				}
+			}
+		</script>
+	</body>
+</html>

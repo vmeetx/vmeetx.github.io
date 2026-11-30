@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Blog · Veex</title>
+		<meta name="description" content="Writing by Veex." />
+		<link rel="stylesheet" href="css/base.css" />
+		<link rel="stylesheet" href="css/blog.css" />
+	</head>
+	<body>
+		<main class="blog">
+			<nav class="blog__top">
+				<a href="index.html">← Veex</a>
+				<a href="https://x.com/veexxdev" target="_blank" rel="noopener">X</a>
+			</nav>
+			<h1>Blog</h1>
+			<div class="cards" id="cards"></div>
+			<p class="blog__empty" id="empty" hidden>Nothing published yet.</p>
+		</main>
+		<script type="module">
+			import {formatDate} from './js/blog/posts.js';
+
+			const cards = document.getElementById('cards');
+			try {
+				const r = await fetch('posts/index.json', {cache: 'no-store'});
+				const posts = (r.ok ? await r.json() : [])
+					.filter(p => p.status === 'published')
+					.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+				if (!posts.length) document.getElementById('empty').hidden = false;
+				posts.forEach((p, i) => {
+					const a = document.createElement('a');
+					a.className = 'card';
+					a.href = `post.html?slug=${encodeURIComponent(p.slug)}`;
+					a.style.animationDelay = `${i * 70}ms`;
+					const date = Object.assign(document.createElement('div'), {className: 'card__date', textContent: formatDate(p.date)});
+					const title = Object.assign(document.createElement('h2'), {className: 'card__title', textContent: p.title});
+					const summary = Object.assign(document.createElement('p'), {className: 'card__summary', textContent: p.summary || ''});
+					const more = Object.assign(document.createElement('span'), {className: 'card__more', textContent: 'Read →'});
+					a.append(date, title, summary, more);
+					cards.append(a);
+				});
+			} catch {
+				document.getElementById('empty').hidden = false;
+			}
+		</script>
+	</body>
+</html>

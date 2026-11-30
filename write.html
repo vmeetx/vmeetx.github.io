@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex, nofollow" />
+		<title>Write · Veex</title>
+		<link rel="stylesheet" href="css/base.css" />
+		<link rel="stylesheet" href="css/blog.css" />
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/easymde@2.18.0/dist/easymde.min.css" />
+		<link rel="stylesheet" href="css/write.css" />
+		<script src="https://cdn.jsdelivr.net/npm/easymde@2.18.0/dist/easymde.min.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+	</head>
+	<body>
+		<div class="w">
+			<aside class="w__side">
+				<a class="w__home" href="blog.html">← Blog</a>
+				<button class="w__new" id="new" type="button">+ New post</button>
+				<ul class="w__list" id="list"></ul>
+				<div class="w__gh" id="gh">
+					<p class="w__gh-title">GitHub</p>
+					<p class="w__gh-state" id="ghState">Not connected. Posts save in this browser only.</p>
+					<form id="ghForm">
+						<input id="token" type="password" placeholder="Fine-grained token" autocomplete="off" />
+						<button type="submit">Connect</button>
+					</form>
+					<button class="w__link" id="forget" type="button" hidden>Forget token</button>
+					<label class="w__check"><input id="autoSync" type="checkbox" checked /> Auto-save to GitHub</label>
+				</div>
+			</aside>
+
+			<main class="w__main">
+				<input class="w__title" id="title" placeholder="Title" />
+				<textarea class="w__summary" id="summary" rows="2" placeholder="Short summary for the card (one or two lines)"></textarea>
+				<textarea id="editor"></textarea>
+				<div class="w__bar">
+					<span class="w__status" id="status">—</span>
+					<span class="w__spacer"></span>
+					<button class="w__link w__danger" id="delete" type="button">Delete</button>
+					<button class="w__btn" id="publish" type="button">Publish</button>
+				</div>
+			</main>
+		</div>
+		<script type="module" src="js/blog/write.js"></script>
+	</body>
+</html>
