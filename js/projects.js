@@ -44,11 +44,11 @@ export const projects = [
             'A claim counts only if it passes on both nodes. Everything else is labelled one-node or exploratory, and the refuted hypotheses stay in the paper.',
         ],
         links: {
-            paper: 'papers/green-contexts-v15.pdf', // swap for the arXiv link once live
+            paper: 'papers/green-contexts-v15b.pdf', // swap for the arXiv link once live
             repo: '', // TODO: github.com/vmeetx/green-context-interference once public
             x: '', // TODO: X post
         },
-        aside: {type: 'pdf', src: 'papers/green-contexts-v15.pdf', label: 'Read the preprint (v15 draft) →'},
+        aside: {type: 'pdf', src: 'papers/green-contexts-v15b.pdf', label: 'Read the preprint (v15b draft) →'},
     },
     {
         title: 'H100 memory-locality probe',
