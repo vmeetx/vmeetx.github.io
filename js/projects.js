@@ -30,11 +30,11 @@ export const projects = [
             'on an H100, and Which Levers Reduce It',
         ],
         summary:
-            'Llama-3-8B cuBLAS prefill and decode kernels on an H100 SXM, split 40 / 92 SMs by green contexts, measured counter-free (CUDA events and %globaltimer, two-clock agreement) under pre-registered rules on two nodes. ' +
-            'Against an HBM-streaming neighbour, a batch-1 decode GEMV takes 67% of delivered bandwidth where demand-proportional sharing predicts 52% (a read-only stream: 38% vs 44%; reproduced at 67.1% / 67.2%). ' +
-            'Solo bandwidth does not rank harm: under the minimum-traffic correction the GEMV costs a compute-bound prefill GEMM 4.85x / 4.73x the memory slowdown of the stream (raw 13.4x / 14.1x), and the gap stays above 2.0 unless the GEMM moves more than about 1.4–2.2x its minimum traffic. ' +
-            'Solo-timed cuBLASLt selection misranks candidates on one shape (solo-fastest loses 9.5% / 10.2%), and a calibrated copy probe ranks the harm candidates impose (Spearman 0.88–0.95). ' +
-            'Why the GEMV takes more than its demand share is open.',
+            'Llama-3-8B cuBLAS kernels on an H100 SXM, split by green contexts, on two nodes. ' +
+            'A decode GEMV takes ~65% of HBM bandwidth (≥64% worst case) where demand-proportional sharing gives 52%, at batch sizes 1 and 8, contradicting the proportional-share cost model Nexus assumes. ' +
+            'The harm persists at batch 8, and solo bandwidth doesn\'t rank harm (raw 13.4x / 14.1x). ' +
+            'The method is timer-based, with decision rules fixed before the data, and it caught and bounded its own measurement bias and caught five harness bugs. ' +
+            'Levers: pairing -6.5% batch time (control pending); the kernel-selection lever is refuted; the bytes-in-flight lever is under confirmatory test.',
         lineage:
             'Lineage: tests three inputs that Mosaic, Nexus and Elvinger et al. take as given (proportional sharing, solo-time kernel selection, partition isolation). The probe is Bubble-Up\'s calibrated-stressor method, moved to a GPU.',
         note: [
@@ -48,7 +48,7 @@ export const projects = [
             repo: '', // TODO: github.com/vmeetx/green-context-interference once public
             x: '', // TODO: X post
         },
-        aside: {type: 'pdf', src: 'papers/green-contexts-v15b.pdf', label: 'Read the preprint (v15b draft) →'},
+        aside: {type: 'pdf', src: 'papers/green-contexts-v15b.pdf', label: 'Read the preprint (work in progress) →'},
     },
     {
         title: 'H100 memory-locality probe',

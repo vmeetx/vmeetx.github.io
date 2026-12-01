@@ -124,7 +124,7 @@ export function buildSections() {
         }
 
         // link slots: empty strings are skipped, so a dead link is never rendered
-        const linkLabels = {paper: 'Paper', repo: 'Repo', x: 'X post', blog: 'Blog'};
+        const linkLabels = {paper: 'Paper (preprint, work in progress)', repo: 'Repo', x: 'X post', blog: 'Blog'};
         const links = Object.entries(p.links || {}).filter(([, url]) => url);
         if (p.link) links.push(['repo', p.link]);
         if (links.length) {
